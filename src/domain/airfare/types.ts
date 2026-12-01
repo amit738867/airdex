@@ -48,6 +48,8 @@ export interface FlightLeg {
   flightNumber: string;
   departureTime: string;
   arrivalTime: string;
+  departureAirport?: string;
+  arrivalAirport?: string;
   arrivalDayOffset: number;
   durationMinutes: number;
   stops: number;

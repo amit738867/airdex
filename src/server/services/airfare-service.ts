@@ -376,6 +376,8 @@ export class HybridAirfareService implements AirfareService {
               flightNumber: offer.outbound.flightNumber,
               departureTime: offer.outbound.departureTime,
               arrivalTime: offer.outbound.arrivalTime,
+              departureAirport: offer.outbound.departureAirport,
+              arrivalAirport: offer.outbound.arrivalAirport,
               arrivalDayOffset: offer.outbound.arrivalDayOffset,
               durationMinutes: offer.outbound.durationMinutes,
               stops: offer.outbound.stops,
@@ -385,6 +387,8 @@ export class HybridAirfareService implements AirfareService {
                   flightNumber: offer.inbound.flightNumber,
                   departureTime: offer.inbound.departureTime,
                   arrivalTime: offer.inbound.arrivalTime,
+                  departureAirport: offer.inbound.departureAirport,
+                  arrivalAirport: offer.inbound.arrivalAirport,
                   arrivalDayOffset: offer.inbound.arrivalDayOffset,
                   durationMinutes: offer.inbound.durationMinutes,
                   stops: offer.inbound.stops,
@@ -617,6 +621,8 @@ export class HybridAirfareService implements AirfareService {
         destination: request.destination.toUpperCase(),
         month: `${mKey}-01`,
         cabin: request.cabin,
+        tripType: request.tripType,
+        passengers: request.passengers,
         currency: "INR",
       });
 
@@ -709,8 +715,8 @@ export class HybridAirfareService implements AirfareService {
 
       // Generate 6 months for the trend
       const [yearStr, monthStr] = mKey.split("-");
-      let startYear = parseInt(yearStr, 10);
-      let startMonth = parseInt(monthStr, 10);
+      const startYear = parseInt(yearStr, 10);
+      const startMonth = parseInt(monthStr, 10);
 
       const monthsToQuery: Array<{ monthStr: string; keyDate: string }> = [];
       for (let i = 0; i < 6; i++) {

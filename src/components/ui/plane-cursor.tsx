@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 
 type Mode = 'stamp' | 'chain';
 
@@ -30,9 +30,21 @@ const PLANE_SVG = `
 </svg>
 `;
 
+function subscribeNoop() {
+  return () => {};
+}
+
+function getIsTouchSnapshot() {
+  return (
+    window.matchMedia('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0
+  );
+}
+
 export function PlaneCursor({
   children,
-  mode = 'chain',
+  mode: _mode = 'chain',
   maxPoints = 6,
   hideCursor = true,
   className = '',
@@ -43,17 +55,10 @@ export function PlaneCursor({
   const pointsRef = useRef<PathPoint[]>([]);
   const mouseRef = useRef<{ x: number; y: number; moved: boolean }>({ x: -100, y: -100, moved: false });
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const isTouchDevice = useSyncExternalStore(subscribeNoop, getIsTouchSnapshot, () => false);
 
   useEffect(() => {
-    // Detect mobile touch devices or coarse pointer
-    const isTouch =
-      window.matchMedia('(pointer: coarse)').matches ||
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0;
-
-    if (isTouch) {
-      setIsTouchDevice(true);
+    if (isTouchDevice) {
       return;
     }
 
@@ -158,7 +163,7 @@ export function PlaneCursor({
       window.removeEventListener('mouseenter', handlePointerEnter);
       cancelAnimationFrame(rafId);
     };
-  }, [maxPoints, hideCursor]);
+  }, [isTouchDevice, maxPoints, hideCursor]);
 
   if (isTouchDevice) {
     return <>{children}</>;

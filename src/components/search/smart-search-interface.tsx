@@ -175,7 +175,6 @@ export function SmartSearchInterface({
   // Pulse ring animation while listening
   React.useEffect(() => {
     if (convState !== "listening") {
-      setPulseLevel(0);
       return;
     }
     const tick = () => {

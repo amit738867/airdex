@@ -129,8 +129,8 @@ export interface FareCalendarParams {
   destination: string;
   month: string;
   cabin: "economy" | "premium_economy" | "business" | "first";
-  tripType: "round_trip" | "one_way";
-  passengers: number;
+  tripType?: "round_trip" | "one_way";
+  passengers?: number;
   currency?: string;
 }
 

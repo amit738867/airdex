@@ -1,9 +1,13 @@
+const rawAppUrl =
+  process.env.NEXT_PUBLIC_APP_URL?.trim() ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const siteConfig = {
   name: "AIRDEX",
   tagline: "Independent airfare intelligence for travelers.",
   description:
     "AIRDEX helps travelers judge whether an observed airfare is low, typical, or high against trustworthy historical context.",
-  url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  url: rawAppUrl.startsWith("http") ? rawAppUrl : `https://${rawAppUrl}`,
 };
 
 export const mainNav = [

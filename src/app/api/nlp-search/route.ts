@@ -141,7 +141,7 @@ function parseWithRuleEngine(query: string): ParsedFlightQuery | null {
 
   const now = new Date();
   let departureDate: string | null = null;
-  let returnDate: string | null = null;
+  const returnDate: string | null = null;
   let tripType: "round_trip" | "one_way" = "one_way";
 
   if (text.includes("round trip") || text.includes("return")) {

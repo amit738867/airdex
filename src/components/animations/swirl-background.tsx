@@ -154,7 +154,7 @@ export function SwirlBackground({ className = "", speed = 0.00022 }: SwirlBackgr
     const uRes = gl.getUniformLocation(program, 'u_resolution');
     const uTime = gl.getUniformLocation(program, 'u_time');
 
-    let startTime = performance.now();
+    const startTime = performance.now();
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);

@@ -126,7 +126,7 @@ export function VoiceConversation({ onClose, initialQuery }: VoiceConversationPr
 
   // Animate pulse while listening
   React.useEffect(() => {
-    if (state !== "listening") { setPulseLevel(0); return; }
+    if (state !== "listening") return;
     const tick = () => {
       setPulseLevel(0.3 + Math.random() * 0.7);
       animFrameRef.current = requestAnimationFrame(tick);

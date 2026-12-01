@@ -48,7 +48,7 @@ export function MobileBottomNav() {
             const Icon = item.icon;
             const isActive =
               pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(item.href));
+              pathname.startsWith(item.href);
 
             return (
               <Link

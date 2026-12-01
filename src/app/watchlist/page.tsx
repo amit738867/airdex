@@ -231,14 +231,6 @@ export default async function WatchlistAndAlertsPage() {
             </div>
           )}
         </section>
-                      </form>
-                    </div>
-                  </Card>
-                );
-              })}
-            </div>
-          )}
-        </section>
       </Container>
     </main>
   );
