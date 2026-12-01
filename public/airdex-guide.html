@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AIRDEX - Complete Application and Features Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #222222;
+    background-color: #ffffff;
+    line-height: 1.6;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 22pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: 11pt;
+    color: #475569;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: 14pt;
+    color: #0f172a;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 12pt;
+    color: #b91c1c;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+
+  .route-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border-left: 4px solid #e0533c;
+    padding: 6px 10px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+
+  .route-badge {
+    font-family: monospace;
+    font-size: 11pt;
+    color: #c026d3;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 10px 0;
+    color: #334155;
+  }
+
+  ul {
+    margin: 4px 0 14px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 5px;
+    color: #334155;
+  }
+
+  li strong {
+    color: #0f172a;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .intro-box {
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+
+  .intro-box p {
+    margin: 0;
+    color: #1e293b;
+    font-size: 10.5pt;
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-size: 8pt;
+    color: #94a3b8;
+    text-align: center;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="title">AIRDEX — Complete Application & Features Guide</div>
+    <div class="subtitle">A simple, clear, and detailed explanation of every page, navigation, and feature</div>
+  </div>
+
+  <div class="intro-box">
+    <p><strong>What is AIRDEX?</strong><br>
+    AIRDEX is a flight search and price intelligence website. Unlike regular booking websites that push you to buy immediately with fake timers and warnings, AIRDEX shows real live flight prices and checks them against past flight prices to clearly tell you whether a price is cheap, normal, or expensive.</p>
+  </div>
+
+  <h1>Every Page and Navigation in AIRDEX</h1>
+
+  <div class="route-title">
+    <span class="route-badge">/</span> — Home Page
+  </div>
+  <p>This is the landing page that visitors see when they open the website.</p>
+  <ul>
+    <li><strong>Interactive Airplane Scroll Animation:</strong> When you open the page, you see a 3D-style airplane facing forward against a soft, moving pastel background. As you scroll down the page with your mouse or touchpad, the airplane zooms forward and smoothly transitions into the search section.</li>
+    <li><strong>Pastel Background Animation:</strong> The background has a slow, relaxing wave of soft colors (peach, light blue, and cream). It moves slowly so it is easy on the eyes and doesn't distract you.</li>
+    <li><strong>Hidden Top Menu:</strong> The top navigation bar is intentionally hidden on this home screen to keep the page clean, focused, and distraction-free.</li>
+    <li><strong>AI Smart Search Bar:</strong> A friendly search box in the center where you can type or talk just like you speak to a person.</li>
+    <li><strong>Recent Searches:</strong> Directly underneath the search box, the app remembers the flights you recently searched so you can click them and check prices again with one tap.</li>
+    <li><strong>Popular Routes:</strong> Quick-click buttons for busy domestic flights (like Delhi to Mumbai, Bangalore to Delhi, Mumbai to Goa) so you can check flights without typing anything.</li>
+    <li><strong>How It Works Section:</strong> A simple explanation explaining how AIRDEX calculates whether a flight price is actually fair.</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/search</span> — Live Flight Search Results Page
+  </div>
+  <p>This is the page that shows real flight tickets when you search for a route.</p>
+  <ul>
+    <li><strong>Automatic Redirect:</strong> If someone tries to open the <code>/search</code> link directly without searching for any cities or dates, the website automatically sends them back to the Home Page (<code>/</code>). This ensures no one gets stuck on an empty or broken page.</li>
+    <li><strong>Live Real Airline Data:</strong> All flight options shown on this page come from real-time live airline inventory via EaseMyTrip. There are no fake, mock, or sample flights anywhere.</li>
+    <li><strong>Clean Airline Cards:</strong> Each flight is displayed in a clean, rounded card with:
+      <ul>
+        <li><strong>Original Transparent Airline Logos:</strong> High-quality, clear logos for IndiGo, Air India, SpiceJet, Akasa Air, and Air India Express without any ugly white or yellow boxes around them.</li>
+        <li><strong>Flight Timings & Duration:</strong> Clear departure time, arrival time, total journey hours, and whether it is a non-stop flight or has a stop.</li>
+        <li><strong>Baggage Rules:</strong> Clearly displays how much luggage you can take (e.g. 15 kg Check-in luggage and 7 kg Cabin bag).</li>
+        <li><strong>Accurate Total Price:</strong> Shows the exact total cost for all passengers on a single neat line (for example: <code>Total (1 passenger): ₹5,750</code> or <code>Total (2 passengers): ₹11,500</code>) along with the price per person.</li>
+        <li><strong>No Fake Urgency Tags:</strong> We removed distracting green dots, fake countdowns, and "Live verified" tags to keep the design clean and honest.</li>
+      </ul>
+    </li>
+    <li><strong>Sorting and Filtering Toolbar:</strong> At the top of the results, you can sort flights by lowest price or departure time, and filter by non-stop only or by your preferred airline.</li>
+    <li><strong>View Fare Context Button:</strong> Every card has a button that takes you to a deep-dive page to see if that price is actually a good deal.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <div class="route-title">
+    <span class="route-badge">/routes/[origin]/[destination]/[date]</span> — Deep Price Intelligence Page
+  </div>
+  <p>This page gives you a deep breakdown of the fare for a specific flight route and date (for example: Delhi to Mumbai on November 15).</p>
+  <ul>
+    <li><strong>Price Status Meter (Low / Typical / High):</strong> A clear visual meter that tells you if today's price is:
+      <ul>
+        <li><strong>Below Usual (Green):</strong> Cheaper than what this flight usually costs. A great time to book.</li>
+        <li><strong>Typical (Blue):</strong> A normal, fair market price for this route.</li>
+        <li><strong>Above Usual (Red):</strong> Unusually expensive. You should wait or choose another date if you can.</li>
+      </ul>
+    </li>
+    <li><strong>Simple Plain-English Explanation:</strong> A card that explains the math in simple words (e.g., <em>"This fare of ₹5,750 is ₹960 cheaper than the typical price of ₹6,710 for Delhi to Mumbai"</em>).</li>
+    <li><strong>90-Day Price Trend Graph:</strong> An easy-to-read chart showing how the price for this flight has changed over the past 90 days.</li>
+    <li><strong>Track This Route Button:</strong> Lets you save this flight to your watchlist with one click.</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/calendar</span> — Month-Wide Fare Calendar
+  </div>
+  <p>A full monthly calendar view for people who have flexible travel dates.</p>
+  <ul>
+    <li><strong>Cheapest Price Per Day:</strong> Shows a calendar of the entire month with the lowest available flight price written on each day.</li>
+    <li><strong>Color-Coded Days:</strong> Cheap days are marked in green, normal days in gray/blue, and peak expensive days in red.</li>
+    <li><strong>One-Click Switching:</strong> Clicking any date instantly selects it and loads the flight results for that day.</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/insights</span> — Route Market Insights Page
+  </div>
+  <p>A broad overview of flight price trends across major domestic routes in India.</p>
+  <ul>
+    <li><strong>Route Comparisons:</strong> Shows which domestic routes are currently cheap and which ones are experiencing high demand.</li>
+    <li><strong>Best Time to Book Advice:</strong> Tells you how many days in advance you should normally book a specific route to get the best price (e.g., 14 to 21 days before departure).</li>
+    <li><strong>Airline Comparison:</strong> Compares average prices between airlines like IndiGo, Air India, and SpiceJet on the same route.</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/watchlist</span> &amp; <span class="route-badge">/alerts</span> — Watchlist and Price Alerts
+  </div>
+  <p>Tools to help you monitor flight prices automatically without having to search every day.</p>
+  <ul>
+    <li><strong>Saved Flights List:</strong> Shows all the routes you have chosen to keep an eye on.</li>
+    <li><strong>Set Your Target Budget:</strong> You can set a budget price (for example: <em>"Alert me if Delhi to Goa drops below ₹4,500"</em>).</li>
+    <li><strong>Price Drop Alerts:</strong> When the price drops below your target, the app notifies you so you can book before the price goes back up.</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/profile</span> — User Preferences
+  </div>
+  <p>A personal settings page to customize your flight search experience.</p>
+  <ul>
+    <li><strong>Default Home City:</strong> Set your home airport (like Delhi or Mumbai) so the search bar fills it automatically.</li>
+    <li><strong>Preferred Cabin Class:</strong> Choose Economy, Premium Economy, or Business class.</li>
+    <li><strong>Currency Selection:</strong> Choose whether you want prices shown in Indian Rupees (₹), US Dollars ($), or Euros (€).</li>
+  </ul>
+
+  <div class="route-title">
+    <span class="route-badge">/about</span> — Methodology and Trust Page
+  </div>
+  <p>A simple, transparent guide explaining the core values of AIRDEX.</p>
+  <ul>
+    <li>Explains why AIRDEX does not sell your data, use fake countdown timers, or manipulate prices.</li>
+    <li>Explains in simple terms how we collect prices and calculate fair market rates using real math.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h1>Every Special Feature Built into AIRDEX</h1>
+
+  <h2>1. AI Natural Language & Voice Search (Powered by Gemini)</h2>
+  <ul>
+    <li><strong>Natural Conversation:</strong> You do not have to fill out complicated dropdown forms. You can just type: <em>"Book a flight for me"</em> or <em>"I want to go to Mumbai next Friday"</em>.</li>
+    <li><strong>Step-by-Step Questions:</strong> If you don't provide all the details, the Gemini AI politely asks you follow-up questions:
+      <br><em>AI: "Where are you flying from?"</em>
+      <br><em>You: "Varanasi"</em>
+      <br><em>AI: "And where are you flying to from Varanasi?"</em>
+    </li>
+    <li><strong>Interactive Chips:</strong> As you chat, little tags appear below the chat showing your progress (e.g. <code>From: Varanasi</code>, <code>To: Mumbai</code>, <code>Date: Friday</code>).</li>
+    <li><strong>Voice Search:</strong> You can click the microphone icon and speak naturally. The app listens to your voice, understands the cities and dates, and replies back.</li>
+    <li><strong>Automatic Navigation:</strong> As soon as the AI knows your departure city, destination city, and date, it immediately redirects you to the live results.</li>
+  </ul>
+
+  <h2>2. Live Real Provider Integration (EaseMyTrip Engine)</h2>
+  <ul>
+    <li><strong>100% Genuine Inventory:</strong> We directly query live flight reservation systems to bring you actual available seats, exact departure times, and real flight numbers.</li>
+    <li><strong>Accurate Passenger Math:</strong> The price calculation is completely fixed. When searching for 2 passengers, it shows the exact total price and divides it evenly per person without doubling or inflating costs.</li>
+    <li><strong>Custom Secure Transport:</strong> Built-in secure HTTPS system that makes sure the connection between your computer and the flight servers never breaks or fails due to network security checks.</li>
+  </ul>
+
+  <h2>3. Transparent Airline Branding & Clean Card UI</h2>
+  <ul>
+    <li><strong>Official Vector Logos:</strong> We replaced generic or block-letter icons with official airline logos (IndiGo, Air India, SpiceJet, Akasa Air, Air India Express).</li>
+    <li><strong>No White or Yellow Background Boxes:</strong> Logos are fully transparent and sit naturally on the cards.</li>
+    <li><strong>Clear Spacing:</strong> Generous whitespace, clean modern fonts, and clear labels make reading flight details easy on desktop, tablet, and mobile.</li>
+  </ul>
+
+  <h2>4. Interactive Airplane Cursor</h2>
+  <ul>
+    <li>A custom mini-airplane cursor replaces the standard computer arrow mouse pointer.</li>
+    <li>As you move your mouse across the screen, the airplane rotates and tilts in the direction you are moving, giving the entire app a smooth, aviation-themed feel.</li>
+  </ul>
+
+  <div class="footer">
+    AIRDEX Guide · Prepared in simple language for easy reading
+  </div>
+
+</body>
+</html>

@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+
+  --text-eyebrow: 0.625rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.18em;
+  --text-display-sm: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.04em;
+  --text-display-md: clamp(2.25rem, 4vw, 3.5rem);
+  --text-display-md--line-height: 1;
+  --text-display-md--letter-spacing: -0.05em;
+  --text-display-lg: clamp(3.25rem, 6vw, 6rem);
+  --text-display-lg--line-height: 0.92;
+  --text-display-lg--letter-spacing: -0.06em;
+
+  /* Semantic color tokens: Swirl Blend Theme (Coral Salmon + Ocean Blue + Cream Silk) */
+  --color-background: #faf4f2;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #fbf5f3;
+  --color-surface-strong: #f6ebe8;
+  --color-foreground: #1c1417;
+  --color-muted: #6e5c61;
+  --color-subtle: #9c8a8f;
+  --color-border: #f2e2de;
+  --color-border-strong: #e5cbca;
+  --color-primary: #ef5350;
+  --color-primary-hover: #d32f2f;
+  --color-primary-soft: #ffebee;
+  --color-primary-foreground: #ffffff;
+  --color-primary-bright: #ff7961;
+  --color-success: #2978b5;
+  --color-success-soft: #e3f2fd;
+  --color-warning: #e65100;
+  --color-warning-soft: #fff3e0;
+  --color-danger: #c62828;
+  --color-danger-soft: #ffebee;
+  --color-info: #1976d2;
+  --color-info-soft: #e3f2fd;
+  --color-focus: #ef5350;
+
+  /* Chart tokens */
+  --color-chart-grid: #f5e8e6;
+  --color-chart-band: #ffebee;
+  --color-chart-line: #ef5350;
+  --color-chart-positive: #2978b5;
+  --color-chart-caution: #e65100;
+  --color-chart-negative: #c62828;
+
+  /* Aliases kept for compatibility */
+  --color-canvas: #faf4f2;
+  --color-ink: #1c1417;
+  --color-body: #6e5c61;
+  --color-line: #f2e2de;
+  --color-brand: #ef5350;
+  --color-brand-deep: #d32f2f;
+  --color-brand-soft: #ffebee;
+
+  /* Spacing */
+  --spacing-gutter: clamp(0.875rem, 3.5vw, 2.5rem);
+  --spacing-section: clamp(3rem, 6vw, 7rem);
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px rgba(28, 20, 23, 0.04), 0 6px 16px -4px rgba(28, 20, 23, 0.05);
+  --shadow-card-hover: 0 16px 36px -12px rgba(239, 83, 80, 0.15), 0 2px 8px -2px rgba(28, 20, 23, 0.03);
+  --shadow-elevated: 0 20px 48px -12px rgba(28, 20, 23, 0.12), 0 4px 16px -2px rgba(28, 20, 23, 0.04);
+  --shadow-header: 0 1px 0 rgba(28, 20, 23, 0.05);
+  --shadow-focus: 0 0 0 3px rgba(239, 83, 80, 0.25);
+
+  /* Radius */
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+  --radius-field: 1.125rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes airdex-sheet-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes airdex-radar-ping {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --focus-ring-soft: rgba(239, 83, 80, 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    min-height: 100%;
+    overflow-x: hidden;
+    max-width: 100vw;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Force hide native mouse cursor everywhere when plane cursor is active (desktop pointer only) */
+  @media (pointer: fine) {
+    body.cursor-planes,
+    body.cursor-planes * {
+      cursor: none !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .focus-ring:focus-visible {
+    outline-color: var(--color-focus);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .chart-grid {
+    background-image:
+      linear-gradient(to right, var(--color-chart-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-chart-grid) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 25%;
+  }
+
+  .sheet-in {
+    animation: airdex-sheet-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(110, 92, 97, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
